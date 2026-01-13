@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Task 2 AUTHENTICATION</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Task 2 – AUTHENTICATION </h2>
+
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+
+        <form action="/submit" method="POST" onsubmit="return validateForm()">
+
+            <label>Username:</label>
+            <input type="text" id="username" name="username">
+
+            <label>Email:</label>
+            <input type="text" id="email" name="email">
+
+            <label>Age:</label>
+            <input type="number" id="age" name="age">
+
+            <label>Password:</label>
+            <input type="password" id="password" name="password">
+
+            <label>Message:</label>
+            <textarea id="message" name="message"></textarea>
+
+            <label>Gender:</label>
+            <input type="radio" name="gender" value="Male"> Male
+            <input type="radio" name="gender" value="Female"> Female
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+<script>
+    function validateForm() {
+        let username = document.getElementById("username").value;
+        let email = document.getElementById("email").value;
+        let age = document.getElementById("age").value;
+        let password = document.getElementById("password").value;
+        let message = document.getElementById("message").value;
+
+        if (username.length < 3) {
+            alert("Username must be at least 3 characters.");
+            return false;
+        }
+        if (!email.includes("@")) {
+            alert("Please enter a valid email.");
+            return false;
+        }
+        if (age <= 0) {
+            alert("Enter a valid age.");
+            return false;
+        }
+        if (password.length < 6) {
+            alert("Password must be at least 6 characters.");
+            return false;
+        }
+        if (message.length === 0) {
+            alert("Message cannot be empty.");
+            return false;
+        }
+
+        return true;
+    }
+</script>
+
+</body>
+</html>
